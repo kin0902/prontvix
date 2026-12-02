@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prontvix | Tecnología y servicios empresariales</title>
+<meta name="description" content="Automatización, sitios web, herramientas financieras y publicidad para hacer crecer tu negocio.">
+<style>
+/* ============ COLORES Y MEDIDAS (edítalos aquí) ============ */
+:root{--bg:#040918;--bg2:#08122c;--panel:#0b1838;--line:#1a2d5e;--tx:#eaf0ff;--mut:#9aabd3;--ac:#2f7bff;--cy:#25d4f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.w{width:min(1100px,92%);margin:auto}
+section{padding:88px 0;position:relative}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,6.4vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:750;margin-bottom:14px}
+.sub{color:var(--mut);max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;font:700 1rem/1 inherit;font-family:inherit;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.p{background:linear-gradient(135deg,var(--ac),#17b4e6);color:#fff;box-shadow:0 8px 28px #2f7bff50}
+.p:hover{transform:translateY(-2px);box-shadow:0 12px 34px #25d4f055}
+.s{border-color:var(--line);background:#0b183888;color:var(--tx)}
+.s:hover{border-color:var(--cy)}
+.sm{padding:10px 16px;font-size:.92rem}
+/* Aparición suave al hacer scroll */
+.rv{opacity:0;transition:opacity .9s ease}
+.rv.in{opacity:1}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transition:none}html{scroll-behavior:auto}}
+
+/* ============ ENCABEZADO ============ */
+header{position:fixed;inset:0 0 auto;z-index:50;background:#040918cc;backdrop-filter:blur(12px);border-bottom:1px solid #1a2d5e80}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+#menu{display:flex;gap:26px;color:var(--mut);font-size:.95rem}
+#menu a:hover{color:var(--cy)}
+.hc{display:flex;align-items:center;gap:10px}
+.ic{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.ic:hover{border-color:var(--cy)}
+#bg{display:none;background:none;border:1px solid var(--line);color:var(--tx);width:40px;height:40px;border-radius:10px;font-size:1.2rem;cursor:pointer}
+
+/* ============ HERO ============ */
+#inicio{padding-top:150px;overflow:hidden;background:radial-gradient(900px 500px at 80% 0,#12307a55,transparent),linear-gradient(var(--bg),var(--bg2))}
+.bgx{position:absolute;right:-12%;top:-4%;width:min(900px,95vw);opacity:.11;pointer-events:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.hero p{margin:20px 0 30px;font-size:1.12rem}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:.9rem}
+.trust b{color:var(--cy)}
+.mock{background:linear-gradient(160deg,#0d1f4a,#091330);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 30px 80px #000a,0 0 60px #2f7bff22}
+.dots{display:flex;gap:6px;margin-bottom:14px}.dots i{width:9px;height:9px;border-radius:50%;background:#2a3f78}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kp div{background:#0a1631;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kp small{color:var(--mut);font-size:.72rem;display:block}
+.kp b{font-size:1.15rem}.up{color:#3ee0a0}.dn{color:#ff7a8a}
+.mock svg{width:100%;display:block;background:#0a1631;border:1px solid var(--line);border-radius:10px}
+
+/* ============ BENEFICIOS (selector) ============ */
+.imp{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;margin-top:36px}
+#tabs{display:flex;flex-direction:column;gap:8px}
+#tabs button{text-align:left;background:transparent;border:1px solid var(--line);border-left:3px solid transparent;color:var(--mut);padding:15px 16px;border-radius:10px;font:600 1rem inherit;font-family:inherit;cursor:pointer;transition:.2s}
+#tabs button:hover{color:var(--tx)}
+#tabs button.on{background:var(--panel);color:var(--tx);border-left-color:var(--cy)}
+#panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;min-height:290px}
+#panel h3{font-size:1.4rem;margin-bottom:8px}
+#panel ul{margin:16px 0;padding-left:20px;color:var(--mut)}#panel li{margin:6px 0}
+.big{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.big b{font-size:2.3rem;color:var(--cy);letter-spacing:-.03em}.big span{color:var(--mut);font-size:.9rem}
+.note{color:#6f82b3;font-size:.8rem;margin-top:12px}
+
+/* ============ SERVICIOS (lista) ============ */
+#servicios{background:var(--bg2)}
+.svc{margin-top:34px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1fr 1.4fr auto;gap:22px;align-items:center;padding:24px 8px;border-top:1px solid var(--line);transition:background .25s}
+.row:hover{background:#0b183866}
+.row .e{font-size:1.7rem}.row h3{font-size:1.2rem}.row p{color:var(--mut)}
+.row a{color:var(--cy);font-weight:700;font-size:.92rem;white-space:nowrap}
+
+/* ============ CONFIANZA + FAQ ============ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:34px}
+.pt{padding:0 0 22px 18px;border-left:2px solid var(--line)}
+.pt h3{font-size:1.08rem;margin-bottom:4px}.pt p{color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--cy);font-size:1.4rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px}
+
+/* ============ CALCULADORA ============ */
+#cotizador{background:var(--bg2)}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:34px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.box label,.box legend{display:block;font-weight:650;margin:0 0 10px}
+fieldset{border:0;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mut);cursor:pointer;transition:.2s;font-size:.93rem}
+.chips input:checked+span{background:#2f7bff30;border-color:var(--cy);color:var(--tx)}
+.chips input:focus-visible+span{outline:2px solid var(--cy)}
+select,input[type=range]{width:100%}
+select{background:#08122c;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+input[type=range]{accent-color:var(--cy)}
+.res h3{font-size:1.1rem;color:var(--mut);font-weight:600}
+.res .n{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:var(--cy)}
+.res p{color:var(--mut);margin:6px 0 14px}
+#msg{background:#08122c;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:.88rem;color:var(--mut);white-space:pre-wrap;margin:14px 0}
+
+/* ============ CONTACTO / FOOTER ============ */
+.ct{text-align:center}.ct .sub{margin:0 auto 28px}
+.ch{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:0 auto 26px;text-align:left}
+.ch div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ch small{color:var(--mut)}.ch b{display:block;font-size:1.05rem;margin:2px 0 14px;word-break:break-all}
+.ch .acts{gap:8px}
+footer{border-top:1px solid var(--line);padding:34px 0 90px;color:var(--mut);font-size:.9rem}
+.ft{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.ft nav{display:flex;gap:18px;flex-wrap:wrap}.ft a:hover{color:var(--cy)}
+/* Botón flotante de WhatsApp y aviso de copiado */
+#fw{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;background:#1fb855;display:grid;place-items:center;box-shadow:0 8px 24px #0009;transition:transform .2s}
+#fw:hover{transform:scale(1.08)}#fw svg{width:28px;height:28px;fill:#fff}
+#toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:#0e2a5c;border:1px solid var(--cy);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;z-index:70}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:860px){
+ #bg{display:grid;place-items:center}
+ #menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#040918f5;border-bottom:1px solid var(--line);padding:8px 4%}
+ #menu.open{display:flex}#menu a{padding:14px 0;border-bottom:1px solid #1a2d5e55}
+ .hero,.imp,.two,.calc{grid-template-columns:1fr}
+ .row{grid-template-columns:44px 1fr;gap:6px 14px}.row p,.row a{grid-column:2}
+ .ch{grid-template-columns:1fr}.hc .p{display:none}
+ section{padding:64px 0}#inicio{padding-top:120px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ENCABEZADO ============ -->
+<header><div class="w nav">
+ <a href="#inicio" class="logo" aria-label="Prontvix inicio">
+  <svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f7bff"/><stop offset="1" stop-color="#25d4f0"/></linearGradient></defs><path d="M6 6l28 28M34 6L6 34" stroke="url(#lg)" stroke-width="7" stroke-linecap="round"/></svg>
+  Prontvix</a>
+ <nav id="menu">
+  <a href="#impacto">Beneficios</a><a href="#servicios">Servicios</a><a href="#confianza">Confianza</a><a href="#cotizador">Diagnóstico</a><a href="#contacto">Contacto</a>
+ </nav>
+ <div class="hc">
+  <!-- data-wa = mensaje prellenado de WhatsApp | data-mail = cuerpo del correo -->
+  <a class="btn p sm" data-wa="Hola Prontvix, quiero información sobre sus servicios para mi negocio.">WhatsApp</a>
+  <a class="ic" data-mail aria-label="Escribir por correo">✉</a>
+  <button id="bg" aria-label="Abrir menú" aria-expanded="false">☰</button>
+ </div>
+</div></header>
+
+<!-- ============ HERO ============ -->
+<section id="inicio">
+ <!-- La gran "X" geométrica de fondo (como en el flyer) -->
+ <svg class="bgx" viewBox="0 0 400 400" aria-hidden="true"><path d="M40 40L360 360M360 40L40 360" stroke="url(#lg)" stroke-width="64" stroke-linecap="round"/></svg>
+ <div class="w hero">
+  <div class="rv">
+   <h1>Tu negocio más inteligente, hoy</h1>
+   <p class="sub">Tecnología y estrategia a tu medida para que ahorres tiempo, veas claro cuánto ganas y atiendas a más clientes sin trabajar el doble.</p>
+   <div class="acts">
+    <a class="btn p" data-wa="Hola Prontvix, quiero hacer más inteligente mi negocio. ¿Podemos hablar?">Hablar por WhatsApp</a>
+    <a class="btn s" href="#servicios">Ver servicios</a>
+   </div>
+   <div class="trust"><span><b>Diagnóstico</b> antes de construir</span><span><b>A la medida</b>, sin parches</span><span><b>Trato directo</b></span></div>
+  </div>
+  <!-- Mockup de panel de control -->
+  <div class="mock rv" aria-hidden="true">
+   <div class="dots"><i></i><i></i><i></i></div>
+   <div class="kp">
+    <div><small>Ventas del mes</small><b>$84,200</b> <small class="up">▲ 12%</small></div>
+    <div><small>Gastos</small><b>$51,900</b> <small class="dn">▲ 3%</small></div>
+    <div><small>Utilidad</small><b>$32,300</b> <small class="up">▲ 31%</small></div>
+   </div>
+   <svg viewBox="0 0 360 170"><g fill="#2f7bff55"><rect x="22" y="110" width="26" height="40"/><rect x="66" y="96" width="26" height="54"/><rect x="110" y="102" width="26" height="48"/><rect x="154" y="80" width="26" height="70"/><rect x="198" y="70" width="26" height="80"/><rect x="242" y="52" width="26" height="98"/><rect x="286" y="38" width="26" height="112"/></g>
+    <polyline points="35,100 79,84 123,90 167,62 211,52 255,32 299,16" fill="none" stroke="#25d4f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="299" cy="16" r="5" fill="#25d4f0"/></svg>
+  </div>
+ </div>
+</section>
+
+<!-- ============ BENEFICIOS ============ -->
+<section id="impacto"><div class="w">
+ <h2 class="rv">Qué cambia cuando automatizas</h2>
+ <p class="sub rv">Elige lo que más te pesa hoy y mira un ejemplo concreto.</p>
+ <div class="imp rv"><div id="tabs" role="tablist"></div><div id="panel" role="tabpanel" aria-live="polite"></div></div>
+</div></section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios"><div class="w">
+ <h2 class="rv">Lo que hacemos por tu negocio</h2>
+ <p class="sub rv">Cinco servicios que se combinan según lo que realmente necesitas.</p>
+ <div class="svc rv" id="svc"></div>
+</div></section>
+
+<!-- ============ CONFIANZA + FAQ ============ -->
+<section id="confianza"><div class="w">
+ <h2 class="rv">Trabajar con Prontvix es seguro y cercano</h2>
+ <div class="two rv">
+  <div>
+   <div class="pt"><h3>Primero un diagnóstico claro</h3><p>Entendemos cómo trabajas hoy antes de proponer nada. Sin sorpresas.</p></div>
+   <div class="pt"><h3>Soluciones a la medida</h3><p>Construimos para tu operación, no instalamos parches genéricos.</p></div>
+   <div class="pt"><h3>Acompañamiento paso a paso</h3><p>Te explicamos cada avance y te dejamos usando el sistema con confianza.</p></div>
+   <div class="pt"><h3>Comunicación directa</h3><p>Hablas con quien construye tu solución, por WhatsApp o correo.</p></div>
+  </div>
+  <div>
+   <h3 style="margin-bottom:6px">Preguntas frecuentes</h3>
+   <!-- Edita aquí las preguntas y respuestas -->
+   <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nosotros nos encargamos de lo técnico y te capacitamos para que lo uses sin complicarte.</p></details>
+   <details><summary>¿Cuánto tarda un proyecto?</summary><p>Depende del alcance: desde unos días en soluciones sencillas hasta varias semanas en sistemas más completos. Te damos un plazo claro tras el diagnóstico.</p></details>
+   <details><summary>¿Cuánto cuesta?</summary><p>Se cotiza según lo que necesites, después de entender tu caso. El diagnóstico rápido de esta página es solo una orientación de beneficio, no un precio.</p></details>
+   <details><summary>¿Qué pasa con mi información?</summary><p>Usamos solo los datos necesarios y definimos contigo quién tiene acceso a qué desde el inicio.</p></details>
+   <details><summary>¿Y después de la entrega?</summary><p>Seguimos contigo: resolvemos dudas y hacemos ajustes para que el sistema crezca con tu negocio.</p></details>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ DIAGNÓSTICO RÁPIDO ============ -->
+<section id="cotizador"><div class="w">
+ <h2 class="rv">Diagnóstico rápido</h2>
+ <p class="sub rv">Cuéntanos qué quieres mejorar y te damos un estimado orientativo, con un mensaje listo para enviar.</p>
+ <div class="calc rv">
+  <div class="box">
+   <fieldset><legend>¿Qué quieres mejorar?</legend><div class="chips" id="goals"></div></fieldset>
+   <fieldset><label for="biz">Tipo de negocio</label>
+    <select id="biz"><option>Tienda o comercio</option><option>Restaurante o alimentos</option><option>Servicios profesionales</option><option>Taller o manufactura</option><option>Otro</option></select></fieldset>
+   <label for="hrs">Horas por semana en tareas repetitivas: <b id="hv">10</b></label>
+   <input id="hrs" type="range" min="2" max="40" value="10">
+  </div>
+  <div class="box res" aria-live="polite">
+   <h3>Beneficio estimado</h3>
+   <div class="n" id="rn"></div>
+   <p id="rt"></p>
+   <div id="msg"></div>
+   <div class="acts">
+    <a class="btn p sm" id="cw" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button class="btn s sm" id="cc">Copiar mensaje</button>
+    <a class="btn s sm" id="cm">Correo</a>
+   </div>
+   <p class="note">Cálculo orientativo; el resultado real depende de tu operación.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="ct"><div class="w">
+ <h2 class="rv">Hablemos de tu negocio</h2>
+ <p class="sub rv">Escríbenos y te respondemos de forma directa. Sin compromiso.</p>
+ <div class="ch rv">
+  <div><small>WhatsApp</small><b id="t1"></b>
+   <div class="acts"><a class="btn p sm" data-wa="Hola Prontvix, me gustaría una asesoría para mi negocio.">Abrir chat</a><button class="btn s sm" data-copy="telTxt">Copiar</button></div></div>
+  <div><small>Correo</small><b id="m1"></b>
+   <div class="acts"><a class="btn p sm" data-mail data-s="Quiero una asesoría para mi negocio">Escribir</a><button class="btn s sm" data-copy="mail">Copiar</button></div></div>
+ </div>
+</div></section>
+
+<footer><div class="w ft">
+ <div><b>Prontvix</b> · Tecnología y servicios empresariales<br>© <span id="yr"></span> Prontvix. Todos los derechos reservados.</div>
+ <nav><a data-wa="Hola Prontvix, quiero información.">WhatsApp</a><a data-mail>Correo</a><a href="#servicios">Servicios</a><a href="#cotizador">Diagnóstico</a></nav>
+</div></footer>
+
+<a id="fw" data-wa="Hola Prontvix, quiero información sobre sus servicios." aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+<div id="toast" role="status"></div>
+
+<script>
+/* ============ CONFIGURACIÓN (edita aquí tus datos) ============ */
+const CFG={
+  tel:"528136911590",          // número para wa.me (sin + ni espacios)
+  telTxt:"+52 8136911590",     // número visible / para copiar
+  mail:"dinamiamopunk@gmail.com",
+  costoHora:120,               // valor aproximado de una hora de trabajo (MXN) para el estimado
+  moneda:"MXN"
+};
+
+/* ============ TEXTOS DE BENEFICIOS (edítalos aquí) ============ */
+const IMP=[
+ {t:"Menos tareas repetitivas",h:"Tu equipo deja de teclear lo mismo",ej:["Las cotizaciones se arman y envían solas","Los pedidos se capturan una sola vez","Recordatorios de pago sin que nadie los mande"],n:"≈10 h",l:"por semana que un negocio pequeño puede recuperar"},
+ {t:"Control financiero claro",h:"Sabes cuánto ganas y cuánto pierdes",ej:["Ventas, gastos y utilidad en un solo panel","Cada negocio o sucursal por separado","Alertas cuando algo se sale de lo normal"],n:"1 panel",l:"para ver la salud real de tu negocio"},
+ {t:"Atención más rápida",h:"Respondes a tiempo, aunque estés ocupado",ej:["Respuestas automáticas a preguntas frecuentes","Cada cliente queda registrado y con seguimiento","Menos mensajes perdidos fuera de horario"],n:"< 1 min",l:"de primera respuesta, a cualquier hora"},
+ {t:"Decisiones con datos",h:"Dejas de adivinar, empiezas a decidir",ej:["Qué producto o servicio deja más margen","En qué mes baja la venta y por qué","Proyecciones simples para planear compras"],n:"+ visibilidad",l:"para decidir con información y no con intuición"}
+];
+/* ============ SERVICIOS (edítalos aquí) ============ */
+const SVC=[
+ ["⚙️","Sistemas de automatización","Flujos que responden, registran y dan seguimiento por ti: cotizaciones, inventarios, recordatorios y reportes."],
+ ["🌐","Sitios web","Páginas rápidas y claras que convierten visitas en contactos reales."],
+ ["📊","Herramientas financieras","Paneles que muestran cuánto ganas y cuánto pierdes, por negocio y por periodo."],
+ ["📣","Publicidad","Campañas con objetivo y medición para invertir donde sí hay retorno."],
+ ["🧩","Soluciones personalizadas","Si tu operación es distinta, construimos algo hecho exactamente a su medida."]
+];
+/* ============ OPCIONES DEL DIAGNÓSTICO ============
+   f = proporción de horas que suele ahorrarse; b = beneficio en texto */
+const GOALS=[
+ {id:"Automatizar tareas repetitivas",f:.6,b:"horas operativas recuperadas al mes"},
+ {id:"Tener un sitio web",f:.25,b:"horas menos en explicar lo mismo a cada cliente, y más contactos"},
+ {id:"Control financiero",f:.4,b:"horas menos en cuentas, con claridad de ganancias y pérdidas"},
+ {id:"Publicidad",f:.2,b:"horas menos en prueba y error, invirtiendo con medición"},
+ {id:"Solución a la medida",f:.5,b:"horas recuperadas, según lo que diseñemos juntos"}
+];
+
+/* ============ LÓGICA (no necesitas editar de aquí hacia abajo) ============ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const wa=m=>`https://wa.me/${CFG.tel}?text=${encodeURIComponent(m)}`;
+const ml=(s,b)=>`mailto:${CFG.mail}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+const MAILB="Hola Prontvix,\n\nMe interesa conocer sus servicios.\n\nNombre:\nNegocio:\nWhatsApp:\n";
+
+$$("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+$$("[data-mail]").forEach(a=>a.href=ml(a.dataset.s||"Quiero información sobre Prontvix",a.dataset.mail||MAILB));
+$("#t1").textContent=CFG.telTxt;$("#m1").textContent=CFG.mail;$("#yr").textContent=new Date().getFullYear();
+
+/* Aviso visual de copiado */
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+function copiar(txt){
+  const ok=()=>toast("✔ Copiado al portapapeles");
+  const fb=()=>{const x=document.createElement("textarea");x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(e){}x.remove();ok()};
+  navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,fb):fb();
+}
+$$("[data-copy]").forEach(b=>b.onclick=()=>copiar(CFG[b.dataset.copy]));
+
+/* Menú móvil */
+const bg=$("#bg"),menu=$("#menu");
+bg.onclick=()=>bg.setAttribute("aria-expanded",menu.classList.toggle("open"));
+menu.onclick=e=>{if(e.target.tagName=="A"){menu.classList.remove("open");bg.setAttribute("aria-expanded","false")}};
+
+/* Selector de beneficios */
+const tabs=$("#tabs"),panel=$("#panel");
+IMP.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x.t;b.role="tab";b.onclick=()=>show(i);tabs.appendChild(b)});
+function show(i){const x=IMP[i];
+  $$("#tabs button").forEach((b,j)=>{b.classList.toggle("on",i==j);b.setAttribute("aria-selected",i==j)});
+  panel.innerHTML=`<h3>${x.h}</h3><ul>${x.ej.map(e=>`<li>${e}</li>`).join("")}</ul><div class="big"><b>${x.n}</b><span>${x.l}</span></div><p class="note">Ejemplo ilustrativo; el resultado depende de cada negocio.</p>`}
+show(0);
+
+/* Servicios */
+$("#svc").innerHTML=SVC.map(s=>`<div class="row"><div class="e">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><a data-wa="Hola Prontvix, me interesa el servicio de: ${s[1]}." href="#">Cotizar</a></div>`).join("");
+$$("#svc [data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+
+/* Diagnóstico rápido */
+$("#goals").innerHTML=GOALS.map((g,i)=>`<label><input type="radio" name="g" value="${i}" ${i?"":"checked"}><span>${g.id}</span></label>`).join("");
+function calc(){
+  const g=GOALS[+document.querySelector('input[name=g]:checked').value],h=+$("#hrs").value,biz=$("#biz").value;
+  $("#hv").textContent=h;
+  const m=h*4.3*g.f,lo=Math.round(m*.8),hi=Math.round(m*1.2),$$$=n=>"$"+Math.round(n).toLocaleString("es-MX");
+  $("#rn").textContent=`${lo}–${hi} h/mes`;
+  $("#rt").textContent=`${g.b}. Equivale a unos ${$$$(lo*CFG.costoHora)}–${$$$(hi*CFG.costoHora)} ${CFG.moneda} al mes en tiempo de trabajo.`;
+  const msg=`Hola Prontvix, tengo un negocio (${biz}) y quiero mejorar: ${g.id}. Hoy dedicamos unas ${h} h por semana a tareas repetitivas y su estimado orientativo es recuperar ${lo}–${hi} h al mes. ¿Podemos platicar?`;
+  $("#msg").textContent=msg;$("#cw").href=wa(msg);$("#cm").href=ml("Diagnóstico rápido: "+g.id,msg+"\n\nNombre:\nWhatsApp:\n");
+  $("#cc").onclick=()=>copiar(msg);
+}
+$$("#cotizador input,#biz").forEach(e=>e.addEventListener("input",calc));calc();
+
+/* Animación suave al hacer scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
